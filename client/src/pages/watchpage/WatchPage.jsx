@@ -1,8 +1,9 @@
 import "./watchpage.css";
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { API_URL, authFetch } from "../../api.js";
 
-const API_URL = "http://localhost:5000"; // move to an env variable before deploying
+// move to an env variable before deploying
 const POLL_INTERVAL_MS = 4000;
 
 const CHAT_SUGGESTIONS = [
@@ -10,19 +11,6 @@ const CHAT_SUGGESTIONS = [
   "Explain the hardest idea simply",
   "Quiz me on this lecture",
 ];
-
-// Sends the login token with every request. Change "token" to the key you
-// save at login, or switch to `credentials: "include"` if you use cookies.
-function authFetch(url, options = {}) {
-  const token = localStorage.getItem("token");
-  return fetch(url, {
-    ...options,
-    headers: {
-      ...options.headers,
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-  });
-}
 
 // Pulls a readable message out of a failed response
 async function errorMessage(response, fallback) {

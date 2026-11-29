@@ -1,8 +1,9 @@
 import "./upload.css";
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL, getToken, logout } from "../../api.js";
+const API = `${API_URL}/api/videos/upload`;
 
-const API = "http://localhost:5000/api/videos/upload";
 const MAX_SIZE_MB = 500;
 const STEPS = ["Uploading", "Processing", "Done"];
 
@@ -13,12 +14,19 @@ const sendVideo = (formData, onProgress, onUploaded) =>
   new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", API);
+    const token = getToken();
+    if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable)
         onProgress(Math.round((e.loaded / e.total) * 100));
     };
     xhr.upload.onload = onUploaded;
     xhr.onload = () => {
+      if (xhr.status === 401) {
+        logout();
+        reject(new Error("Your session has expired. Log in again."));
+        return;
+      }
       let data = {};
       try {
         data = JSON.parse(xhr.responseText);
