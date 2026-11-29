@@ -1,8 +1,8 @@
 import "./videogrid.css";
 import VideoCard from "../videocard/VideoCard";
 import { useEffect, useState } from "react";
-
-const API = "http://localhost:5000/api/videos";
+import { API_URL, authFetch } from "../../api.js"; // adjust the path to where api.js is
+const API = `${API_URL}/api/videos`;
 
 const VideoGrid = () => {
   const [videos, setVideos] = useState([]);
@@ -13,7 +13,7 @@ const VideoGrid = () => {
     try {
       setLoading(true);
       setError("");
-      const response = await fetch(`${API}/all`, {
+      const response = await authFetch(`${API}/all`, {
         credentials: "include",
       });
       if (!response.ok) throw new Error("Failed to load videos");
@@ -33,7 +33,7 @@ const VideoGrid = () => {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(`${API}/delete/${id}`, {
+      const response = await authFetch(`${API}/delete/${id}`, {
         method: "DELETE",
         credentials: "include",
       });
