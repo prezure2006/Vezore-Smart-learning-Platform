@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { logout } from "../../api";
 import "./navbar.css";
 
 const Navbar = () => {
@@ -64,6 +65,7 @@ const Navbar = () => {
         >
           {theme === "light" ? "🌙" : "☀️"}
         </button>
+        <button onClick={logout}>Logout</button>
 
         <button className="icon-btn notif-btn" title="Notifications">
           🔔

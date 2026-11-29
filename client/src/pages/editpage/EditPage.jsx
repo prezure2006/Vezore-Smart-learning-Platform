@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./editpage.css";
 import { useParams } from "react-router-dom";
-
+import { API_URL, authFetch } from "../../api";
 const EditPage = () => {
   const { id } = useParams();
   const [title, setTitle] = useState("");
@@ -10,7 +10,7 @@ const EditPage = () => {
   useEffect(() => {
     async function getVideo(id) {
       try {
-        const response = await fetch(`http://localhost:5000/api/videos/${id}`);
+        const response = await authFetch(`${API_URL}/api/videos/${id}`);
         const data = await response.json();
         setTitle(data.video.title);
         setDescr(data.video.description);

@@ -1,4 +1,4 @@
-export const API_URL = "http://localhost:5000"; // move to an env variable before deploying
+export const API_URL = import.meta.env.VITE_API_URL; // move to an env variable before deploying
 
 const TOKEN_KEY = "token";
 

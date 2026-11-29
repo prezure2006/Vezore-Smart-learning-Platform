@@ -5,7 +5,7 @@ import WatchPage from "./pages/watchpage/WatchPage";
 import Upload from "./pages/upload/Upload";
 import EditPage from "./pages/editpage/EditPage";
 import Profile from "./pages/profile/Profile";
-import ProtectedRoute from "./pages/protectedroute";
+import ProtectedRoute from "./pages/ProtectedRoute";
 
 import AuthPage from "./pages/authpages/AuthPage";
 function App() {
