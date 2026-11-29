@@ -6,15 +6,14 @@ const downloadVideo = require("../utils/downloadVideo.js");
 const extractAudio = require("../utils/extractAudio.js");
 const transcribeAudio = require("../utils/transcribeAudio.js");
 const chatCall = require("../utils/chatWithVideo.js"); // adjust the path
-const userSchema = require("../middleware/auth.js");
-const authMiddle = require("../middleware/auth.js");
+const generateSummary = require("../utils/generateSummary.js");
 // Getting all the video from database
 router.get("/all", async (req, res) => {
   try {
     const allVideo = await Video.find({
       owner: req.user.id,
     });
-    console.log(req.user.id, req.params.id);
+
     res.status(200).json({
       success: true,
       videos: allVideo,
@@ -35,7 +34,7 @@ router.get("/:id", async (req, res) => {
       _id: req.params.id,
       owner: req.user.id,
     });
-    console.log(video);
+
     if (!video) {
       return res.status(404).json({
         success: false,
@@ -84,7 +83,7 @@ router.delete("/delete/:id", async (req, res) => {
   }
 });
 //update Video info
-router.put("/updateinfo/:id", authMiddle, async (req, res) => {
+router.put("/updateinfo/:id", async (req, res) => {
   try {
     const video = await Video.findById(req.params.id);
 
@@ -225,7 +224,7 @@ router.post("/:id/summary", async (req, res) => {
     }
 
     // 3. Only now generate it
-    const summary = await calling(video.transcript);
+    const summary = await generateSummary(video.transcript);
 
     if (!summary) {
       return res.status(500).json({
