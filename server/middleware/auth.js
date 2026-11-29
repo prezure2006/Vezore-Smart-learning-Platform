@@ -1,25 +1,22 @@
 const jwt = require("jsonwebtoken");
-const authMidddleware = (req, res, next) => {
-  const browserToken = req.cookies.token;
-  if (!browserToken) {
-    return res.status(401).json({ success: false, message: "Not logged in" });
+
+// Verifies the "Authorization: Bearer <token>" header and sets req.user
+module.exports = function auth(req, res, next) {
+  const header = req.headers.authorization || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
+
+  if (!token) {
+    return res.status(401).json({ success: false, message: "Please log in" });
   }
-  const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res
-      .status(401)
-      .json({ success: false, message: "No token provided" });
-  }
-  const token = authHeader.split(" ")[1];
+
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.userId = decoded.id;
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = { id: payload.id }; // "id" matches jwt.sign in authRoutes.js
     next();
-  } catch (error) {
+  } catch {
     return res.status(401).json({
-      message: "Expired JWT token ",
-      success: true,
+      success: false,
+      message: "Your session has expired. Log in again.",
     });
   }
 };
-module.exports = authMidddleware;
