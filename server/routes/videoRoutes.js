@@ -6,11 +6,15 @@ const downloadVideo = require("../utils/downloadVideo.js");
 const extractAudio = require("../utils/extractAudio.js");
 const transcribeAudio = require("../utils/transcribeAudio.js");
 const chatCall = require("../utils/chatWithVideo.js"); // adjust the path
+const userSchema = require("../middleware/auth.js");
 const authMiddle = require("../middleware/auth.js");
 // Getting all the video from database
 router.get("/all", async (req, res) => {
   try {
-    const allVideo = await Video.find({ owner: req.user.id });
+    const allVideo = await Video.find({
+      owner: req.user.id,
+    });
+    console.log(req.user.id, req.params.id);
     res.status(200).json({
       success: true,
       videos: allVideo,
@@ -27,7 +31,11 @@ router.get("/all", async (req, res) => {
 // get a single element
 router.get("/:id", async (req, res) => {
   try {
-    const video = await Video.findById(req.params.id);
+    const video = await Video.findOne({
+      _id: req.params.id,
+      owner: req.user.id,
+    });
+    console.log(video);
     if (!video) {
       return res.status(404).json({
         success: false,
