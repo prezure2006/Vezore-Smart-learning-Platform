@@ -463,3 +463,13 @@ Having some problem in frontend so currently just working on the backend
 
 -Data is getting saved in database
 Not much work
+
+## Day 13 -[Implementing auth and routing ]
+
+## Objective
+
+Implement auth and route
+
+## Implementing
+
+- Succefully uploading video and only a particular user can only see there video.
