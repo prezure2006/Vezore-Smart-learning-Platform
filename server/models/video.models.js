@@ -1,3 +1,4 @@
+// Video Model
 const mongoose = require("mongoose");
 
 const VideoData = mongoose.Schema(

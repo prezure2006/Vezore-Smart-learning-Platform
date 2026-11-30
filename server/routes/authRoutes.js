@@ -1,3 +1,4 @@
+// This is the authentication routes
 const jwt = require("jsonwebtoken");
 const User = require("../models/user.model.js");
 const express = require("express");
@@ -5,7 +6,7 @@ const bcrypt = require("bcrypt");
 const { hashPassword } = require("../utils/hashingPassword.js");
 const router = express.Router();
 const authMiddleware = require("../middleware/auth.js");
-
+// Register route for the user
 router.post("/signup", async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -45,8 +46,9 @@ router.post("/signup", async (req, res) => {
     res.status(500).json({ message: "Server error creating user." });
   }
 });
+// Login Route for the user
 router.post("/login", async (req, res) => {
-  const Expiry = 7;
+  const Expiry = "7d";
   try {
     const { email, password } = req.body;
 
@@ -76,7 +78,7 @@ router.post("/login", async (req, res) => {
       });
     }
     const token = jwt.sign({ id: userData._id }, process.env.JWT_SECRET, {
-      expiresIn: "1d",
+      expiresIn: { Expiry },
     });
     res.cookie("token", token, {
       httpOnly: true,
@@ -98,6 +100,7 @@ router.post("/login", async (req, res) => {
     });
   }
 });
+// Protected Route for everytime to check that a user is authenticated or not
 router.get("/me", authMiddleware, async (req, res) => {
   try {
     const user = await User.findById(req._id).select("-password");

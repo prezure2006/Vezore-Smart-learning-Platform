@@ -1,13 +1,15 @@
+// Video Uploading Route Mutler+Cloudinary
 const express = require("express");
 const cloudinary = require("../config/cloudinary");
 const upload = require("../middleware/upload");
 const streamifier = require("streamifier");
 const Video = require("../models/video.models.js");
 const router = express.Router();
-const authMiddleware = require("../middleware/auth.js");
+
+// Uploading video route
 router.post(
   "/upload",
-  authMiddleware,
+
   upload.single("video"),
   async (req, res) => {
     try {
