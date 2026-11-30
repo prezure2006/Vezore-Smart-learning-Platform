@@ -1,3 +1,4 @@
+// From here we connect the atlas
 const mongoose = require("mongoose");
 
 async function connectMongo() {

@@ -1,3 +1,4 @@
+// This is the code to get connected to cloudinary where we store the thumbnail
 const cloudinary = require("cloudinary").v2;
 
 cloudinary.config({
