@@ -1,3 +1,4 @@
+// Generating Summary from an external ai client
 const ai = require("../config/aiCalling.js");
 
 async function calling(transcript, retries = 3) {

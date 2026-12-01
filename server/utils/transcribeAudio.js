@@ -1,3 +1,4 @@
+// Transcribing the audio
 const Groq = require("groq-sdk");
 const fs = require("fs");
 

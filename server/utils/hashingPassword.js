@@ -1,3 +1,5 @@
+// Hashing password using bcrypt 
+
 const bcrypt = require("bcrypt");
 
 const hashPassword = async (password) => {
