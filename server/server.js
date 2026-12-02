@@ -33,7 +33,7 @@ app.get("/api/health", (req, res) => {
 // Video routes
 app.use(express.json());
 app.use(cookieParser());
-app.use("/api/profile", profileRoute);
+app.use("/api/profile", authMiddle, profileRoute);
 app.use("/api/videos", authMiddle, videoUpload);
 app.use("/api/videos", authMiddle, videoRoutes);
 app.use("/api/auth", authRoute);
