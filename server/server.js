@@ -10,6 +10,7 @@ const videoRoutes = require("./routes/videoRoutes");
 const app = express();
 const cookieParser = require("cookie-parser");
 const authMiddle = require("./middleware/auth.js");
+const profileRoute = require("./routes/profile.js");
 
 connectMongo();
 // Adding Credentials true lets the backend accept the cookies and all
@@ -32,7 +33,7 @@ app.get("/api/health", (req, res) => {
 // Video routes
 app.use(express.json());
 app.use(cookieParser());
-
+app.use("/api/profile", profileRoute);
 app.use("/api/videos", authMiddle, videoUpload);
 app.use("/api/videos", authMiddle, videoRoutes);
 app.use("/api/auth", authRoute);

@@ -1,4 +1,3 @@
-
 const express = require("express");
 const Video = require("../models/video.models.js");
 const router = express.Router();
@@ -328,4 +327,5 @@ router.post("/:id/chat", async (req, res) => {
     });
   }
 });
+
 module.exports = router;
