@@ -17,7 +17,7 @@ function App() {
         <Route path="/watch/:id" element={<WatchPage />} />
         <Route path="/upload" element={<Upload />}></Route>
         <Route path="/edit/:id" element={<EditPage />}></Route>
-        <Route path="/profile" element={<Profile />}></Route>
+        <Route path="/profile/:id" element={<Profile />}></Route>
       </Route>
 
       <Route path="/login" element={<AuthPage key="login" mode="login" />} />
