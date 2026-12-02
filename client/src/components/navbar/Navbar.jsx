@@ -9,6 +9,7 @@ const Navbar = () => {
   const [theme, setTheme] = useState(
     () => localStorage.getItem("theme") || "light",
   );
+  const user = JSON.parse(localStorage.getItem("user")); // saved at login
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -76,7 +77,7 @@ const Navbar = () => {
           src="https://i.pinimg.com/736x/76/01/f5/7601f57a17473be024d6638225cd2d90.jpg"
           alt="Profile"
           className="pfp-img"
-          onClick={() => navigate("/profile")}
+          onClick={() => navigate(`/profile/${user._id}`)}
         />
       </div>
     </div>

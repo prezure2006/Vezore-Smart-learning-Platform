@@ -4,9 +4,10 @@ import { Routes, Route } from "react-router-dom";
 import WatchPage from "./pages/watchpage/WatchPage";
 import Upload from "./pages/upload/Upload";
 import EditPage from "./pages/editpage/EditPage";
-import Profile from "./pages/profile/Profile";
+
 import ProtectedRoute from "./pages/ProtectedRoute";
 
+import Profile from "./pages/profile/Profile";
 import AuthPage from "./pages/authpages/AuthPage";
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
       </Route>
 
       <Route path="/login" element={<AuthPage key="login" mode="login" />} />
+
       <Route path="/signup" element={<AuthPage key="signup" mode="signup" />} />
     </Routes>
   );
